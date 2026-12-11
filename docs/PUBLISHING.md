@@ -1,13 +1,14 @@
 # 发布到 VS Code Marketplace（官方插件库）
 
 > 面向本仓库的实操清单。命令都在 `sast-extension/` 下执行。
+> 源码仓库：<https://github.com/jurentiancheng/preflight-sast>
 
-## 0. 发布前必须补齐的两件事
+## 0. 发布前必须补齐的一件事
 
 | 项 | 现状 | 要做什么 |
 |---|---|---|
 | `publisher` | `preflight-security`（占位） | 在 Marketplace 注册同名 publisher；**已存在的 ID 无法抢注**，若被占用就改 `package.json` 里的 publisher 与 `vsce login` 的参数 |
-| `repository` | 无 | 强烈建议补上：`"repository": { "type": "git", "url": "https://github.com/<you>/preflight-sast" }`。没有它，市场页缺「Repository」入口，用户看不到源码、提不了 issue，安装转化明显下降 |
+| `repository` | ✅ 已指向 <https://github.com/jurentiancheng/preflight-sast> | 无需操作；`homepage` / `bugs` 已同步指向该仓库 |
 
 扩展在市场里的**永久 ID** 是 `<publisher>.<name>`（当前为 `preflight-security.preflight-sast`），发布后不可更改，改名等于重新上架。
 
