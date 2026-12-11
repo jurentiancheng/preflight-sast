@@ -51,7 +51,6 @@ function walkHidden(dir) {
   return out;
 }
 
-const started = Date.now();
 let scannedFiles = 0;
 let skippedFiles = 0;
 const findings = [];
@@ -86,8 +85,9 @@ const props = {
   meta: {
     scannedFiles,
     skippedFiles,
-    scannedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
-    durationMs: Date.now() - started,
+    // 固定值：demo 数据是入库文件，用真实时间会让每次构建都产生无意义的 diff
+    scannedAt: '2026-12-11 15:00',
+    durationMs: 18,
     version: nodeRequire(join(ROOT, 'package.json')).version,
   },
 };
