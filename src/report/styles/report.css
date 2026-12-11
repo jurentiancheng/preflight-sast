@@ -1,0 +1,116 @@
+/* 报告页样式（03_Design §3.1 / §3.3）：单列、窄画布优先、三重严重度编码 */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--rpt-bg);
+  color: var(--rpt-fg);
+  font-family: var(--rpt-sans);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.rpt {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+@media (max-width: 720px) {
+  .rpt { padding: 16px; }
+}
+
+/* ---------- Header ---------- */
+.rpt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.rpt-title { margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; }
+.rpt-meta { margin: 4px 0 0; color: var(--rpt-muted); font-size: 12px; }
+.rpt-pass {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--rpt-success); font-size: 12px; white-space: nowrap;
+}
+
+/* ---------- 统计条 ---------- */
+.rpt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; }
+.rpt-stat { border: 1px solid var(--rpt-border); border-radius: 8px; padding: 12px 20px; background: var(--rpt-card); }
+.rpt-stat-num { font-family: var(--rpt-mono); font-size: 22px; line-height: 28px; font-variant-numeric: tabular-nums; }
+.rpt-stat-label { color: var(--rpt-muted); font-size: 12px; }
+.rpt-stat--error .rpt-stat-num { color: var(--rpt-error); }
+.rpt-stat--warning .rpt-stat-num { color: var(--rpt-warning); }
+
+/* ---------- 分区 ---------- */
+.rpt-section { margin-top: 24px; }
+.rpt-section-title {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 8px; font-size: 14px; line-height: 22px; font-weight: 600; letter-spacing: .01em;
+}
+.rpt-section-note { margin: 0 0 8px; color: var(--rpt-muted); font-size: 12px; }
+
+/* ---------- 规则来源 ---------- */
+.rpt-packs { display: flex; gap: 16px; flex-wrap: wrap; }
+.rpt-pack {
+  flex: 1 1 240px; border: 1px solid var(--rpt-border); border-radius: 8px;
+  padding: 12px 20px; background: var(--rpt-card);
+}
+.rpt-pack-name { font-size: 13px; font-weight: 600; }
+.rpt-pack-sub { color: var(--rpt-muted); font-size: 12px; margin-top: 2px; }
+.rpt-badge {
+  display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px;
+  font-size: 11px; line-height: 16px; letter-spacing: .06em; border: 1px solid currentColor;
+}
+.rpt-badge--on { color: var(--rpt-success); }
+.rpt-badge--trial { color: var(--rpt-link); }
+.rpt-badge--need { color: var(--rpt-muted); }
+
+/* ---------- 命中卡 ---------- */
+.rpt-card {
+  border: 1px solid var(--rpt-border); border-radius: 8px; background: var(--rpt-card);
+  padding: 20px; margin-bottom: 16px;
+}
+.rpt-card-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+.rpt-sev { font-size: 11px; letter-spacing: .06em; display: inline-flex; align-items: center; gap: 4px; }
+.rpt-sev--error { color: var(--rpt-error); }
+.rpt-sev--warning { color: var(--rpt-warning); }
+.rpt-sev--note { color: var(--rpt-muted); }
+.rpt-card-title { font-size: 14px; line-height: 22px; font-weight: 600; }
+.rpt-loc {
+  margin-left: auto; font-family: var(--rpt-mono); font-size: 12px; color: var(--rpt-muted);
+  background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted;
+}
+.rpt-loc:hover { color: var(--rpt-link); }
+.rpt-doc-link {
+  justify-self: start; font-family: var(--rpt-mono); font-size: 12px; color: var(--rpt-link);
+  background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline dotted;
+}
+
+/* 代码块：必须不换行 + 横向滚动，否则行列与片段错位，"可自证"直接破产 */
+.rpt-code {
+  margin: 0 0 12px; padding: 12px; border-radius: 6px; background: var(--rpt-code-bg);
+  border: 1px solid var(--rpt-border);
+  font-family: var(--rpt-mono); font-size: 12px; line-height: 18px;
+  white-space: pre; overflow-x: auto;
+}
+.rpt-field { display: grid; grid-template-columns: 56px 1fr; gap: 8px; margin-top: 8px; }
+.rpt-field + .rpt-field { margin-top: 12px; }
+.rpt-field-key { color: var(--rpt-muted); }
+.rpt-field-val { margin: 0; }
+.rpt-related { margin-top: 8px; color: var(--rpt-muted); font-size: 12px; }
+.rpt-more { margin-top: 8px; color: var(--rpt-link); font-size: 12px; background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* ---------- 异常 / 已抑制 / 空态 ---------- */
+.rpt-notice {
+  border: 1px solid var(--rpt-border); border-left: 3px solid var(--rpt-warning);
+  border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; background: var(--rpt-card);
+  font-size: 12px;
+}
+.rpt-notice-title { font-weight: 600; margin-bottom: 2px; }
+.rpt-row { display: flex; gap: 8px; font-size: 12px; padding: 4px 0; }
+.rpt-row-file { font-family: var(--rpt-mono); color: var(--rpt-muted); }
+.rpt-reason { font-family: var(--rpt-mono); }
+.rpt-detail { display: block; color: var(--rpt-muted); font-size: 11px; margin-top: 2px; }
+.rpt-empty { border: 1px dashed var(--rpt-border); border-radius: 8px; padding: 32px; text-align: center; }
+.rpt-empty-title { font-size: 14px; font-weight: 600; }
+.rpt-empty-sub { color: var(--rpt-muted); font-size: 12px; margin-top: 4px; }
+
+/* ---------- ?shot=1 截图模式（03_Design §3.4） ---------- */
+body.shot { width: 1280px; height: 900px; overflow: hidden; }
+body.shot * { animation: none !important; transition: none !important; }

@@ -1,0 +1,11 @@
+on:
+  pull_request_target:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo build
+  leak:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ${{ github.event.pull_request.body }}

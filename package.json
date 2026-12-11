@@ -1,0 +1,139 @@
+{
+  "name": "preflight-sast",
+  "displayName": "Preflight — Pre-Commit Security Check",
+  "description": "提交前代码与配置安全快检：硬编码凭据与模型 Token、服务器账密、凭据文件入库、SQL/命令/HTML 注入、日志泄露、弱加密、CI 提权。纯离线、指到行列、证据自动脱敏",
+  "version": "0.3.0",
+  "publisher": "preflight-security",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jurentiancheng/preflight-sast.git"
+  },
+  "homepage": "https://github.com/jurentiancheng/preflight-sast#readme",
+  "bugs": {
+    "url": "https://github.com/jurentiancheng/preflight-sast/issues"
+  },
+  "icon": "media/icon.png",
+  "keywords": [
+    "security",
+    "sast",
+    "pre-commit",
+    "secret-scanner",
+    "secret-detection",
+    "llm-generated-code",
+    "ai-code-review",
+    "api-key",
+    "hardcoded-credentials",
+    "sql-injection",
+    "command-injection",
+    "xss",
+    "github-actions",
+    "offline",
+    "vscode-extension"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Security"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:yaml",
+    "onLanguage:json",
+    "onLanguage:shellscript",
+    "onLanguage:python",
+    "onLanguage:dotenv",
+    "onLanguage:plaintext"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "sast.scanStaged",
+        "title": "SAST: 扫描 Git 暂存区 (Pre-Commit)",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "sast.scanProject",
+        "title": "SAST: 扫描整个项目"
+      },
+      {
+        "command": "sast.openReport",
+        "title": "SAST: 打开报告"
+      },
+      {
+        "command": "sast.insertSuppression",
+        "title": "SAST: 插入抑制注释"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "sast.scanStaged",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Preflight 安全快检",
+      "properties": {
+        "preflight.scanOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "保存文件时自动防抖扫描当前文件"
+        },
+        "preflight.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "额外忽略的文件或目录（gitignore 语法，如 fixtures/**）"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -b",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "build": "vite build && vite build -c vite.cli.config.ts",
+    "package": "vsce package --no-dependencies",
+    "verify:file": "node scripts/verify-file-open.mjs",
+    "test:e2e": "node scripts/e2e-vscode.mjs",
+    "build:report": "vite build -c vite.report.config.ts",
+    "build:report:static": "vite build -c vite.report-static.config.ts",
+    "demo": "node scripts/build-demo.mjs && npm run build:report && npm run build:report:static",
+    "vscode:prepublish": "npm run demo && npm run build"
+  },
+  "devDependencies": {
+    "@babel/parser": "^8.1.5",
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.7",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/vscode": "1.85",
+    "@vscode/vsce": "^4.1.1",
+    "eslint": "^9.39.4",
+    "globals": "^17.15.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^5.4.21",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^2.1.9"
+  },
+  "dependencies": {
+    "ignore": "^7.0.17"
+  },
+  "bin": {
+    "preflight": "dist/preflight-cli.cjs"
+  }
+}

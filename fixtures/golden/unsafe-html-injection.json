@@ -1,0 +1,62 @@
+{
+  "fixtures/unsafe-html-injection/pos/f-01-jsx-variable.tsx": {
+    "line": 0,
+    "character": 54,
+    "endLine": 0,
+    "endCharacter": 96
+  },
+  "fixtures/unsafe-html-injection/pos/f-02-jsx-template.tsx": {
+    "line": 0,
+    "character": 41,
+    "endLine": 0,
+    "endCharacter": 95
+  },
+  "fixtures/unsafe-html-injection/pos/f-03-jsx-call.tsx": {
+    "line": 0,
+    "character": 43,
+    "endLine": 0,
+    "endCharacter": 100
+  },
+  "fixtures/unsafe-html-injection/pos/f-04-dom-assign.ts": {
+    "line": 1,
+    "character": 2,
+    "endLine": 1,
+    "endCharacter": 14
+  },
+  "fixtures/unsafe-html-injection/pos/f-05-dom-append.ts": {
+    "line": 1,
+    "character": 2,
+    "endLine": 1,
+    "endCharacter": 14
+  },
+  "fixtures/unsafe-html-injection/pos/f-06-jsx-conditional.tsx": {
+    "line": 0,
+    "character": 79,
+    "endLine": 0,
+    "endCharacter": 127
+  },
+  "fixtures/unsafe-html-injection/pos/f-07-dom-join.ts": {
+    "line": 1,
+    "character": 2,
+    "endLine": 1,
+    "endCharacter": 14
+  },
+  "fixtures/unsafe-html-injection/pos/f-08-jsx-map.tsx": {
+    "line": 0,
+    "character": 42,
+    "endLine": 0,
+    "endCharacter": 122
+  },
+  "fixtures/unsafe-html-injection/pos/f-09-dom-ref.ts": {
+    "line": 1,
+    "character": 19,
+    "endLine": 1,
+    "endCharacter": 40
+  },
+  "fixtures/unsafe-html-injection/pos/f-10-jsx-nullish.tsx": {
+    "line": 0,
+    "character": 55,
+    "endLine": 0,
+    "endCharacter": 103
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "findings": [
+    {
+      "ruleId": "hardcoded-secret",
+      "severity": "error",
+      "kind": "security",
+      "file": "src/api/legacy.ts",
+      "range": {
+        "line": 1,
+        "character": 25,
+        "endLine": 4,
+        "endCharacter": 41
+      },
+      "snippet": "-----BEGIN RSA PRIVATE KEY-----\n****（共 4 行）",
+      "rationale": "任何能读到仓库的人（含 fork、CI 日志、备份）都拿到了这把钥匙；在吊销前它一直是有效凭证。",
+      "fix": "改为从环境变量或 secrets 注入（如 process.env.X）；若已提交过，立即在服务商控制台吊销并轮换——删掉代码不等于作废。",
+      "docUrl": "docs/rules/hardcoded-secret.md"
+    },
+    {
+      "ruleId": "invalid-suppression",
+      "severity": "warning",
+      "kind": "meta",
+      "file": "src/api/legacy.ts",
+      "range": {
+        "line": 0,
+        "character": 0,
+        "endLine": 0,
+        "endCharacter": 42
+      },
+      "snippet": "// sast-ignore-next-line: hardcoded-secret",
+      "rationale": "抑制指令缺少理由，本次抑制已忽略；请补上原因以便审计。",
+      "fix": "在 ruleId 后用破折号补上原因：// sast-ignore-next-line: hardcoded-secret — 测试夹具中的假密钥",
+      "docUrl": "docs/rules/invalid-suppression.md"
+    },
+    {
+      "ruleId": "unsafe-html-injection",
+      "severity": "warning",
+      "kind": "security",
+      "file": "src/components/List.tsx",
+      "range": {
+        "line": 2,
+        "character": 2,
+        "endLine": 2,
+        "endCharacter": 14
+      },
+      "snippet": "el.innerHTML",
+      "rationale": "只要这个值能被 URL 参数、接口返回或用户输入影响，攻击者就能在你的页面里执行任意 JS——窃取登录态、篡改页面、以受害者身份操作。",
+      "fix": "改为文本插值（React 默认转义），需要富文本时改用组件渲染；确需渲染 HTML，用 DOMPurify 白名单净化后再插入。",
+      "docUrl": "docs/rules/unsafe-html-injection.md"
+    },
+    {
+      "ruleId": "unsafe-html-injection",
+      "severity": "warning",
+      "kind": "security",
+      "file": "src/components/Rich.tsx",
+      "range": {
+        "line": 1,
+        "character": 31,
+        "endLine": 1,
+        "endCharacter": 73
+      },
+      "snippet": "dangerouslySetInnerHTML={{ __html: html }}",
+      "rationale": "只要这个值能被 URL 参数、接口返回或用户输入影响，攻击者就能在你的页面里执行任意 JS——窃取登录态、篡改页面、以受害者身份操作。",
+      "fix": "改为文本插值（React 默认转义），需要富文本时改用组件渲染；确需渲染 HTML，用 DOMPurify 白名单净化后再插入。",
+      "docUrl": "docs/rules/unsafe-html-injection.md"
+    },
+    {
+      "ruleId": "unsafe-html-injection",
+      "severity": "warning",
+      "kind": "security",
+      "file": "src/components/Sanitized.tsx",
+      "range": {
+        "line": 3,
+        "character": 14,
+        "endLine": 3,
+        "endCharacter": 76
+      },
+      "snippet": "dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }}",
+      "rationale": "只要这个值能被 URL 参数、接口返回或用户输入影响，攻击者就能在你的页面里执行任意 JS——窃取登录态、篡改页面、以受害者身份操作。",
+      "fix": "改为文本插值（React 默认转义），需要富文本时改用组件渲染；确需渲染 HTML，用 DOMPurify 白名单净化后再插入。",
+      "docUrl": "docs/rules/unsafe-html-injection.md"
+    },
+    {
+      "ruleId": "hardcoded-secret",
+      "severity": "error",
+      "kind": "security",
+      "file": "src/config/aws.ts",
+      "range": {
+        "line": 2,
+        "character": 15,
+        "endLine": 2,
+        "endCharacter": 37
+      },
+      "snippet": "AKIA****9986",
+      "rationale": "任何能读到仓库的人（含 fork、CI 日志、备份）都拿到了这把钥匙；在吊销前它一直是有效凭证。",
+      "fix": "改为从环境变量或 secrets 注入（如 process.env.X）；若已提交过，立即在服务商控制台吊销并轮换——删掉代码不等于作废。",
+      "docUrl": "docs/rules/hardcoded-secret.md"
+    }
+  ],
+  "suppressed": [
+    {
+      "ruleId": "hardcoded-secret",
+      "file": "src/api/mock.ts",
+      "line": 1,
+      "reason": "测试夹具中的假密钥，且不参与构建"
+    }
+  ],
+  "packs": [
+    {
+      "id": "ts",
+      "title": "JS / TS 规则包",
+      "rulesCount": 8,
+      "installed": true
+    },
+    {
+      "id": "actions",
+      "title": "GitHub Actions 规则包",
+      "rulesCount": 1,
+      "installed": true
+    },
+    {
+      "id": "config",
+      "title": "配置与脚本凭据包",
+      "rulesCount": 3,
+      "installed": true
+    }
+  ],
+  "issues": [
+    {
+      "kind": "parse-error",
+      "file": "src/broken.ts",
+      "line": 2,
+      "message": "第 3 行语法错误，无法解析该文件",
+      "detail": "Unexpected token (3:0)"
+    }
+  ],
+  "meta": {
+    "scannedFiles": 8,
+    "skippedFiles": 0,
+    "scannedAt": "2026-12-11 07:23",
+    "durationMs": 25,
+    "version": "0.3.0"
+  }
+}

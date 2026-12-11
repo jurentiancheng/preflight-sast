@@ -1,0 +1,19 @@
+/*
+ * 报告页 Token（03_Design §3.2 原样）
+ * 铁律：`--vscode-*` 只出现在这一层，且**每个都必须带 fallback**——
+ * 静态 HTML / GitHub Pages 里没有这套变量，缺 fallback 会整页塌成白底无框。
+ */
+:root {
+  --rpt-bg: var(--vscode-editor-background, #0b0e14);
+  --rpt-fg: var(--vscode-editor-foreground, #e6edf7);
+  --rpt-muted: var(--vscode-descriptionForeground, #8b98ab);
+  --rpt-border: var(--vscode-panel-border, #24303f);
+  --rpt-card: var(--vscode-editorWidget-background, #111823);
+  --rpt-code-bg: var(--vscode-textCodeBlock-background, #0e1621);
+  --rpt-error: var(--vscode-errorForeground, #ff6b6b);
+  --rpt-warning: var(--vscode-editorWarning-foreground, #ffb020);
+  --rpt-success: var(--vscode-testing-iconPassed, #3fb950);
+  --rpt-link: var(--vscode-textLink-foreground, #4ea1ff);
+  --rpt-mono: var(--vscode-editor-font-family, ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace);
+  --rpt-sans: var(--vscode-font-family, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif);
+}

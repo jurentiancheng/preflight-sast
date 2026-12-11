@@ -1,0 +1,6 @@
+on: pull_request_target
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr checkout ${{ github.event.pull_request.number }}
