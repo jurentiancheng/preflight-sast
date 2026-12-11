@@ -1,7 +1,7 @@
 {
   "name": "preflight-sast",
   "displayName": "Preflight — Pre-Commit Security Check",
-  "description": "提交前代码与配置安全快检：硬编码凭据与模型 Token、服务器账密、凭据文件入库、SQL/命令/HTML 注入、日志泄露、弱加密、CI 提权。纯离线、指到行列、证据自动脱敏",
+  "description": "Offline pre-commit security check for AI-generated code: hardcoded model/cloud API keys, server credentials, committed secret files, SQL/shell/XSS injection, secrets in logs, weak crypto and CI privilege escalation — with redacted evidence and exact file:line positions.",
   "version": "0.3.0",
   "publisher": "preflight-security",
   "license": "MIT",
